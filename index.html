@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex - لوحة التحكم للتجار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A4D3C;
+            --primary-light: #0D6B4F;
+            --primary-dark: #073528;
+            --accent: #D4AF37;
+            --accent-light: #F4D03F;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg-primary: #FAFBFC;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --border: #E5E7EB;
+            --shadow-sm: 0 2px 8px rgba(10, 77, 60, 0.08);
+            --shadow-md: 0 4px 16px rgba(10, 77, 60, 0.12);
+            --shadow-lg: 0 8px 32px rgba(10, 77, 60, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FAFBFC 0%, #F3F4F6 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Almarai', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            transform: rotate(-5deg);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border: 2px solid white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent) 0%, transparent 100%);
+            opacity: 0.1;
+            border-radius: 0 16px 0 100%;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-value {
+            font-family: 'Almarai', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-trend.negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-trend.positive {
+            color: var(--success);
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-title {
+            font-family: 'Almarai', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .view-all:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Daily Deductions */
+        .deduction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 100%);
+            border-right: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .deduction-item:hover {
+            transform: translateX(-4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .deduction-info {
+            flex: 1;
+        }
+
+        .deduction-date {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .deduction-method {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .deduction-amount {
+            font-family: 'Almarai', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Contract Info */
+        .contract-details {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .contract-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 12px;
+        }
+
+        .contract-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .contract-content {
+            flex: 1;
+        }
+
+        .contract-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contract-value {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Payment Timeline */
+        .payment-timeline {
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -2rem;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -2.5rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 0 4px rgba(10, 77, 60, 0.1);
+        }
+
+        .timeline-dot.late {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        .timeline-dot.paid {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .timeline-content {
+            background: var(--bg-primary);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border-right: 3px solid var(--primary);
+        }
+
+        .timeline-content.late {
+            border-right-color: var(--danger);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, #FFFFFF 100%);
+        }
+
+        .timeline-content.paid {
+            border-right-color: var(--success);
+            opacity: 0.7;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-amount {
+            font-family: 'Almarai', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-status {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .timeline-status.paid {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .timeline-status.pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .timeline-status.late {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(10, 77, 60, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(10, 77, 60, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-value {
+                font-size: 1.75rem;
+            }
+
+            .card {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">F</div>
+                <span>Flex</span>
+            </div>
+            <div class="user-info">
+                <div>
+                    <div style="font-weight: 700; margin-bottom: 2px;">مطعم البركة</div>
+                    <div style="font-size: 0.875rem; opacity: 0.9;">الرياض، حي السليمانية</div>
+                </div>
+                <div class="user-avatar">م ب</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card animate-in">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">٣٢٥,٠٠٠ ر.س</div>
+                        <div class="stat-label">إجمالي قيمة العقد</div>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #0A4D3C 0%, #0D6B4F 100%); color: white;">
+                        📄
+                    </div>
+                </div>
+                <div class="stat-trend positive">
+                    <span>↗</span>
+                    <span>عقد نشط لمدة ١٢ شهر</span>
+                </div>
+            </div>
+
+            <div class="stat-card animate-in">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">٢١٥,٦٠٠ ر.س</div>
+                        <div class="stat-label">المدفوع حتى الآن</div>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%); color: white;">
+                        ✓
+                    </div>
+                </div>
+                <div class="stat-trend positive">
+                    <span>↗</span>
+                    <span>٦٦٪ من إجمالي العقد</span>
+                </div>
+            </div>
+
+            <div class="stat-card animate-in">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">١٠٩,٤٠٠ ر.س</div>
+                        <div class="stat-label">المتبقي للدفع</div>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); color: white;">
+                        ⏳
+                    </div>
+                </div>
+                <div class="stat-trend positive">
+                    <span>↗</span>
+                    <span>٤ أشهر متبقية</span>
+                </div>
+            </div>
+
+            <div class="stat-card animate-in">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">٢,٨٥٠ ر.س</div>
+                        <div class="stat-label">متأخرات</div>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #EF4444 0%, #F87171 100%); color: white;">
+                        ⚠
+                    </div>
+                </div>
+                <div class="stat-trend negative">
+                    <span>↗</span>
+                    <span>٢ دفعات متأخرة</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Daily Deductions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">الخصومات اليومية</h2>
+                    <a href="#" class="view-all">عرض الكل ←</a>
+                </div>
+
+                <div class="deduction-item">
+                    <div class="deduction-info">
+                        <div class="deduction-date">الأحد، ١١ يناير ٢٠٢٦</div>
+                        <div class="deduction-method">خصم من نقاط البيع - جيديا</div>
+                    </div>
+                    <div class="deduction-amount">١,٨٥٠ ر.س</div>
+                </div>
+
+                <div class="deduction-item">
+                    <div class="deduction-info">
+                        <div class="deduction-date">السبت، ١٠ يناير ٢٠٢٦</div>
+                        <div class="deduction-method">تحويل بنكي مباشر</div>
+                    </div>
+                    <div class="deduction-amount">٢,١٠٠ ر.س</div>
+                </div>
+
+                <div class="deduction-item">
+                    <div class="deduction-info">
+                        <div class="deduction-date">الجمعة، ٩ يناير ٢٠٢٦</div>
+                        <div class="deduction-method">خصم من نقاط البيع - نيوليب</div>
+                    </div>
+                    <div class="deduction-amount">١,٦٥٠ ر.س</div>
+                </div>
+
+                <div class="deduction-item">
+                    <div class="deduction-info">
+                        <div class="deduction-date">الخميس، ٨ يناير ٢٠٢٦</div>
+                        <div class="deduction-method">خصم من نقاط البيع - جيديا</div>
+                    </div>
+                    <div class="deduction-amount">١,٩٥٠ ر.س</div>
+                </div>
+
+                <div class="deduction-item">
+                    <div class="deduction-info">
+                        <div class="deduction-date">الأربعاء، ٧ يناير ٢٠٢٦</div>
+                        <div class="deduction-method">خصم من نقاط البيع - جيديا</div>
+                    </div>
+                    <div class="deduction-amount">٢,٢٥٠ ر.س</div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>تقدم الدفع الشهري</span>
+                        <span>٧٨٪</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%;"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;">
+                    <span>📊</span>
+                    <span>عرض تقرير مفصل</span>
+                </button>
+            </div>
+
+            <!-- Contract Info -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">معلومات العقد</h2>
+                </div>
+
+                <div class="contract-details">
+                    <div class="contract-item">
+                        <div class="contract-icon">🏢</div>
+                        <div class="contract-content">
+                            <div class="contract-label">العقار</div>
+                            <div class="contract-value">محل تجاري - حي السليمانية</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">📐</div>
+                        <div class="contract-content">
+                            <div class="contract-label">المساحة</div>
+                            <div class="contract-value">١٥٠ متر مربع</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">📅</div>
+                        <div class="contract-content">
+                            <div class="contract-label">تاريخ البداية</div>
+                            <div class="contract-value">١ سبتمبر ٢٠٢٥</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">🏁</div>
+                        <div class="contract-content">
+                            <div class="contract-label">تاريخ الانتهاء</div>
+                            <div class="contract-value">٣١ أغسطس ٢٠٢٦</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">💰</div>
+                        <div class="contract-content">
+                            <div class="contract-label">الإيجار الشهري</div>
+                            <div class="contract-value">٢٧,٠٨٣ ر.س</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">📊</div>
+                        <div class="contract-content">
+                            <div class="contract-label">طريقة الدفع</div>
+                            <div class="contract-value">يومي عبر نقاط البيع</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">🏦</div>
+                        <div class="contract-content">
+                            <div class="contract-label">المالك</div>
+                            <div class="contract-value">شركة العقارات المتحدة</div>
+                        </div>
+                    </div>
+
+                    <div class="contract-item">
+                        <div class="contract-icon">✅</div>
+                        <div class="contract-content">
+                            <div class="contract-label">حالة العقد</div>
+                            <div class="contract-value">
+                                <span class="badge badge-success">نشط</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" style="width: 100%; margin-top: 1.5rem; justify-content: center;">
+                    <span>📄</span>
+                    <span>تحميل نسخة العقد</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Timeline -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">سجل الدفعات والمتأخرات</h2>
+                <div>
+                    <span class="badge badge-success" style="margin-left: 0.5rem;">✓ مدفوع</span>
+                    <span class="badge badge-warning" style="margin-left: 0.5rem;">⏳ قادم</span>
+                    <span class="badge badge-danger">⚠ متأخر</span>
+                </div>
+            </div>
+
+            <div class="payment-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot late"></div>
+                    <div class="timeline-content late">
+                        <div class="timeline-date">٥ يناير ٢٠٢٦</div>
+                        <div class="timeline-amount">١,٤٥٠ ر.س</div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <span class="timeline-status late">متأخر ٦ أيام</span>
+                            <button class="btn" style="background: var(--danger); color: white; padding: 0.5rem 1rem; font-size: 0.875rem;">دفع الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot late"></div>
+                    <div class="timeline-content late">
+                        <div class="timeline-date">٢ يناير ٢٠٢٦</div>
+                        <div class="timeline-amount">١,٤٠٠ ر.س</div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <span class="timeline-status late">متأخر ٩ أيام</span>
+                            <button class="btn" style="background: var(--danger); color: white; padding: 0.5rem 1rem; font-size: 0.875rem;">دفع الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot paid"></div>
+                    <div class="timeline-content paid">
+                        <div class="timeline-date">٣١ ديسمبر ٢٠٢٥</div>
+                        <div class="timeline-amount">٢,١٥٠ ر.س</div>
+                        <span class="timeline-status paid">✓ مدفوع</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot paid"></div>
+                    <div class="timeline-content paid">
+                        <div class="timeline-date">٢٨ ديسمبر ٢٠٢٥</div>
+                        <div class="timeline-amount">١,٨٥٠ ر.س</div>
+                        <span class="timeline-status paid">✓ مدفوع</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot paid"></div>
+                    <div class="timeline-content paid">
+                        <div class="timeline-date">٢٥ ديسمبر ٢٠٢٥</div>
+                        <div class="timeline-amount">١,٩٥٠ ر.س</div>
+                        <span class="timeline-status paid">✓ مدفوع</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot paid"></div>
+                    <div class="timeline-content paid">
+                        <div class="timeline-date">٢٢ ديسمبر ٢٠٢٥</div>
+                        <div class="timeline-amount">٢,٠٠٠ ر.س</div>
+                        <span class="timeline-status paid">✓ مدفوع</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">١٥ يناير ٢٠٢٦</div>
+                        <div class="timeline-amount">١,٨٠٠ ر.س</div>
+                        <span class="timeline-status pending">⏳ قادم في ٤ أيام</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">٢٠ يناير ٢٠٢٦</div>
+                        <div class="timeline-amount">١,٩٥٠ ر.س</div>
+                        <span class="timeline-status pending">⏳ قادم في ٩ أيام</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate stats on load
+        window.addEventListener('load', function() {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.6s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+
+            // Animate progress bar
+            setTimeout(() => {
+                const progressFill = document.querySelector('.progress-fill');
+                progressFill.style.width = '0%';
+                setTimeout(() => {
+                    progressFill.style.width = '78%';
+                }, 100);
+            }, 800);
+        });
+
+        // Add click handlers for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Real-time clock update for header (optional enhancement)
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            // Could add a time display if needed
+        }
+        updateTime();
+        setInterval(updateTime, 60000);
+    </script>
+</body>
+</html>
